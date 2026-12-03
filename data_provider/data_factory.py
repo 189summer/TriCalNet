@@ -20,6 +20,11 @@ def data_provider(args, flag):
         drop_last = True
         batch_size = args.batch_size
         freq = args.freq
+    elif flag == 'val' and getattr(args, 'deterministic_val', 0) == 1:
+        shuffle_flag = False
+        drop_last = False
+        batch_size = args.batch_size
+        freq = args.freq
     elif flag == 'pred':
         shuffle_flag = False
         drop_last = False

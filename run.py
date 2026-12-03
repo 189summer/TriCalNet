@@ -43,6 +43,19 @@ def build_parser() -> argparse.ArgumentParser:
     # TriCalNet dedicated hyperparameters (fixed globally across all 7 benchmarks)
     parser.add_argument("--act_type", type=str, default="gelu", help="gating activation: gelu (TriCalNet) or relu")
     parser.add_argument("--use_cadc", type=int, default=1, help="1: enable CADC, 0: standard RevIN")
+    parser.add_argument(
+        "--norm_type",
+        type=str,
+        default="",
+        choices=["", "cadc", "revin", "dishts", "san"],
+        help="boundary normalizer override: cadc | revin | dishts | san (empty: cadc if use_cadc=1 else revin)",
+    )
+    parser.add_argument("--san_period_len", type=int, default=24, help="SAN temporal slice length P (default: 24)")
+    parser.add_argument("--san_hidden", type=int, default=512, help="SAN statistics predictor MLP hidden width")
+    parser.add_argument("--san_pretrain_epochs", type=int, default=5, help="SAN statistics network warmup epochs")
+    parser.add_argument("--san_station_lr", type=float, default=1e-4, help="SAN statistics network warmup LR")
+    parser.add_argument("--san_joint_train", type=int, default=1, help="1: jointly fine-tune SAN in stage 2, 0: freeze after warmup")
+    parser.add_argument("--san_aux_loss_w", type=float, default=0.5, help="SAN slice-statistics auxiliary MSE weight during joint training")
     parser.add_argument("--cadc_beta_init", type=float, default=0.75, help="CADC initial causal decay beta_init")
     parser.add_argument("--corr_prior_tau", type=float, default=2.0, help="CorrPrior cosine temperature tau (0=off)")
     parser.add_argument("--stream_balance", type=int, default=1, help="1: enable dual-stream magnitude rebalancing")
@@ -68,6 +81,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--des", type=str, default="Exp", help="experiment description tag")
 
     # Runtime & device options
+    parser.add_argument("--deterministic_val", type=int, default=0, help="1: full deterministic validation (shuffle=False, drop_last=False, element-weighted MSE)")
+    parser.add_argument("--log_test_per_epoch", type=int, default=0, help="1: log diagnostic test MSE per epoch even when fast_log=1 (never used for model selection)")
     parser.add_argument("--fast_log", type=int, default=0, help="1: GPU-resident fast loader (numerically identical)")
     parser.add_argument("--skip_save_artifacts", type=int, default=0, help="1: skip saving pred.npy/pdf")
     parser.add_argument("--use_gpu", type=bool, default=True, help="use CUDA GPU if available")
