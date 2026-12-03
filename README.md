@@ -1,6 +1,6 @@
 # TriCalNet: Tri-Level Calibrated Dual-Stream Network for Non-Stationary Multivariate Time Series Forecasting
 
-Official PyTorch implementation of **TriCalNet**, submitted to *Knowledge-Based Systems*.
+Official PyTorch implementation of **TriCalNet** (*"TriCalNet: Tri-level calibrated dual-stream network for non-stationary multivariate time series forecasting"*).
 
 ## Overview
 
